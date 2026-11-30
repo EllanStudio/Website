@@ -68,7 +68,7 @@ test('support has help, fair-play rules and the corrected Java requirement', () 
   assert.equal(rules.category, 'support');
   assert.match(help.helpTemplate, /发生时间/);
   assert.match(JSON.stringify(rules), /申诉/);
-  assert.match(JSON.stringify(data.articles.find(a => a.id === 'first-login')), /26\.2.*Java 25/);
+  assert.match(JSON.stringify(data.articles.find(a => a.id === 'first-login')), /26\.3.*Java 25/);
   assert.doesNotMatch(JSON.stringify(data), /玻璃.*爆炸|活版门.*爆炸|Java\s*(17|21)/);
   assert.doesNotMatch(readFileSync(new URL('js/wiki.js', root),'utf8'), /官网场景配图 · 下方预留操作演示/);
 });
