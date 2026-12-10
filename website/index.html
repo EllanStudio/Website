@@ -103,7 +103,7 @@
 			if (!matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('ellan:page-transition-target') === location.pathname) document.documentElement.classList.add('page-arriving');
 		} catch (e) { /* storage may be unavailable */ }
 	</script>
-	<link rel="stylesheet" href="css/main.css?v=20260802-copy-fix">
+	<link rel="stylesheet" href="css/main.css?v=20261211-client-pick">
 	<script defer src="js/main.js?v=20260921-handbook"></script>
 	<script defer src="js/server-status.js?v=20260921-nav"></script>
 	<script defer src="js/showcase.js?v=20260802-city-gallery-v1"></script>
@@ -167,7 +167,7 @@
 				<div class="hero-actions">
 					<button class="btn btn-rune btn-copy" type="button" onclick="copyServerIP()">复制 IP <strong>ellan.top</strong></button>
 					<a class="btn btn-ghost" href="#features"><span>查看核心玩法</span></a>
-					<a class="hero-text-action" href="https://share.feijipan.com/s/ALyVLNnF" target="_blank" rel="noopener noreferrer">下载客户端</a>
+					<button class="hero-text-action" type="button" data-client-open aria-haspopup="dialog">下载客户端</button>
 				</div>
 			</div>
 			<div class="scroll-hint" aria-hidden="true"><span>向下浏览</span><i></i></div>
@@ -417,6 +417,41 @@
 			</footer>
 		</section>
 	</div>
+
+	<div id="client-modal" class="modal" hidden>
+		<div class="modal-backdrop" data-client-close></div>
+		<section class="modal-dialog client-dialog" role="dialog" aria-modal="true" aria-labelledby="client-modal-title">
+			<p class="kicker">客户端下载 · 26.3</p>
+			<h3 id="client-modal-title">选择适合你电脑的版本</h3>
+			<p>两个版本都已装好服务器需要的模组，下载后双击解压即可游玩，仅支持 Windows。</p>
+			<div class="client-options">
+				<a class="client-option" href="http://wp.sjcmc.cn:88/u/Galahad/Ellan%E8%89%BE%E5%B0%94%E5%B2%9A-%E5%AE%A2%E6%88%B7%E7%AB%AF-26.3-%E5%9F%BA%E7%A1%80%E7%89%88.exe" rel="noopener noreferrer" data-client-close>
+					<strong>基础版</strong>
+					<small>适合大多数电脑和笔记本，流畅优先</small>
+					<i aria-hidden="true">下载 →</i>
+				</a>
+				<a class="client-option client-option-high" href="http://wp.sjcmc.cn:88/u/Galahad/Ellan%E8%89%BE%E5%B0%94%E5%B2%9A-%E5%AE%A2%E6%88%B7%E7%AB%AF-26.3-%E9%AB%98%E9%85%8D%E7%89%88.exe" rel="noopener noreferrer" data-client-close>
+					<strong>高配版</strong>
+					<small>多了物理效果等画面增强，适合独立显卡</small>
+					<i aria-hidden="true">下载 →</i>
+				</a>
+			</div>
+			<div class="modal-buttons">
+				<button class="btn btn-quiet btn-sm" type="button" data-client-close>关闭</button>
+			</div>
+		</section>
+	</div>
+	<script>
+		(function () {
+			var modal = document.getElementById('client-modal');
+			var opener = null;
+			function open(e) { opener = e.currentTarget; modal.hidden = false; document.addEventListener('keydown', onKey); var f = modal.querySelector('.client-option'); if (f) f.focus(); }
+			function close() { modal.hidden = true; document.removeEventListener('keydown', onKey); if (opener) opener.focus(); }
+			function onKey(e) { if (e.key === 'Escape') close(); }
+			document.querySelectorAll('[data-client-open]').forEach(function (b) { b.addEventListener('click', open); });
+			modal.querySelectorAll('[data-client-close]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(close, 0); }); });
+		})();
+	</script>
 
 	<div id="toast-root" aria-live="polite"></div>
 </body>
