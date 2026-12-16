@@ -957,15 +957,17 @@ h1, h2, h3, .kicker, .btn {
 }
 .member { text-align: center; }
 .member img {
-	width: 108px;
-	height: 108px;
-	object-fit: cover;
-	border-radius: 50%;
+	display: block;
+	width: auto;
+	height: 280px;
+	max-width: 100%;
+	object-fit: contain;
 	margin-inline: auto;
-	border: 1px solid var(--line);
-	transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+	background: radial-gradient(ellipse 46% 40% at 50% 48%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 70%);
+	transition: transform 0.3s var(--ease-out), filter 0.3s ease;
+	filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
 }
-.member:hover img { transform: translateY(-4px); border-color: var(--leaf); }
+.member:hover img { transform: translateY(-6px); filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55)); }
 .member span {
 	display: block;
 	margin-top: 20px;
