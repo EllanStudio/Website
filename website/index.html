@@ -103,11 +103,12 @@
 			if (!matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('ellan:page-transition-target') === location.pathname) document.documentElement.classList.add('page-arriving');
 		} catch (e) { /* storage may be unavailable */ }
 	</script>
-	<link rel="stylesheet" href="css/main.css?v=20261216-mc-team">
+	<link rel="stylesheet" href="css/main.css?v=20261216-mc-team-3d">
 	<script defer src="js/main.js?v=20260921-handbook"></script>
 	<script defer src="js/server-status.js?v=20260921-nav"></script>
 	<script defer src="js/showcase.js?v=20260802-city-gallery-v1"></script>
 	<script defer src="js/liquid-glass.js?v=20260801-liquid-glass-v5"></script>
+	<script defer src="js/team-characters.js?v=20261216-3d"></script>
 </head>
 
 <body>
@@ -335,10 +336,10 @@
 					<h2>世界背后的<span class="grad-text">守夜人</span></h2>
 					<p class="section-lead">从策划、维护到玩家支持，一支长期在线的团队让世界稳定运转。</p>
 				</header>
-				<div class="team-row reveal">
-					<article class="member"><img src="img/team-caesar.png" alt="Galahad 的 Minecraft 形象" loading="lazy"><span>创始者 · 主策划</span><h3>Galahad</h3><p>维护服务器长期体验，也负责玩法方向与社区秩序。</p></article>
-					<article class="member"><img src="img/team-typetheory.png" alt="TypeTheory 的 Minecraft 形象" loading="lazy"><span>服主 · 创造者</span><h3>TypeTheory</h3><p>把奇思妙想变成真正能玩的系统与解决方案。</p></article>
-					<article class="member"><img src="img/team-arbousier.png" alt="Jelly_Bubble 的 Minecraft 形象" loading="lazy"><span>体验 · 运营支持</span><h3>Jelly_Bubble</h3><p>用温柔而可靠的方式回应玩家与维护日常体验。</p></article>
+				<div class="team-row reveal" data-team-3d>
+					<article class="member"><div class="member-figure" data-skin="caesar" data-model="slim" data-src="img/skins/caesar.png" data-cape="img/skins/caesar-cape.png"><img src="img/team-caesar.png" alt="Galahad 的 Minecraft 形象" loading="lazy"></div><span>创始者 · 主策划</span><h3>Galahad</h3><p>维护服务器长期体验，也负责玩法方向与社区秩序。</p></article>
+					<article class="member"><div class="member-figure" data-skin="typetheory" data-model="default" data-src="img/skins/typetheory.png"><img src="img/team-typetheory.png" alt="TypeTheory 的 Minecraft 形象" loading="lazy"></div><span>服主 · 创造者</span><h3>TypeTheory</h3><p>把奇思妙想变成真正能玩的系统与解决方案。</p></article>
+					<article class="member"><div class="member-figure" data-skin="arbousier" data-model="slim" data-src="img/skins/arbousier.png" data-cape="img/skins/arbousier-cape.png"><img src="img/team-arbousier.png" alt="Jelly_Bubble 的 Minecraft 形象" loading="lazy"></div><span>体验 · 运营支持</span><h3>Jelly_Bubble</h3><p>用温柔而可靠的方式回应玩家与维护日常体验。</p></article>
 				</div>
 			</div>
 		</section>

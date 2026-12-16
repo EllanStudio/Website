@@ -956,18 +956,40 @@ h1, h2, h3, .kicker, .btn {
 	margin-inline: auto;
 }
 .member { text-align: center; }
-.member img {
+.member-figure {
+	position: relative;
+	width: 100%;
+	max-width: 240px;
+	height: 280px;
+	margin-inline: auto;
+	background: radial-gradient(ellipse 46% 40% at 50% 48%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 70%);
+}
+.member-figure img {
 	display: block;
 	width: auto;
-	height: 280px;
+	height: 100%;
 	max-width: 100%;
 	object-fit: contain;
 	margin-inline: auto;
-	background: radial-gradient(ellipse 46% 40% at 50% 48%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 70%);
-	transition: transform 0.3s var(--ease-out), filter 0.3s ease;
+	transition: transform 0.3s var(--ease-out), filter 0.3s ease, opacity 0.4s ease;
 	filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
 }
-.member:hover img { transform: translateY(-6px); filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55)); }
+.member:hover .member-figure img { transform: translateY(-6px); filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55)); }
+/* 3D 形象（js/team-characters.js）加载完成后替换静态图 */
+.member-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	opacity: 0;
+	cursor: grab;
+	touch-action: pan-y;
+	filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
+	transition: opacity 0.5s ease;
+}
+.member-canvas:active { cursor: grabbing; }
+.member-figure.is-3d .member-canvas { opacity: 1; }
+.member-figure.is-3d img { opacity: 0; }
 .member span {
 	display: block;
 	margin-top: 20px;
