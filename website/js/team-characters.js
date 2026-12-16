@@ -122,7 +122,8 @@
 		s.rightArm.rotation.x = -Math.sin(t * 1.1) * 0.06;
 		s.leftLeg.rotation.x = 0;
 		s.rightLeg.rotation.x = 0;
-		s.body.position.y = breathe * 0.12;
+		// 身体默认位于 y=-6（头部为 0），只在默认位置上叠加起伏
+		s.body.position.y = -6 + breathe * 0.12;
 		s.head.position.y = breathe * 0.18;
 
 		// 周期性小动作
